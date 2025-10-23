@@ -1,0 +1,40 @@
+/* components/Bubbles.module.css */
+
+.bubbleContainer {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0a0a; /* dark background */
+}
+
+.bubble {
+  position: absolute;
+  bottom: -50px; /* start below the screen */
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: rise 10s infinite;
+}
+
+/* Random sizes, positions, and delays */
+.bubble:nth-child(1) { left: 5%; width: 15px; height: 15px; animation-duration: 8s; animation-delay: 0s; }
+.bubble:nth-child(2) { left: 15%; width: 25px; height: 25px; animation-duration: 12s; animation-delay: 2s; }
+.bubble:nth-child(3) { left: 25%; width: 10px; height: 10px; animation-duration: 6s; animation-delay: 1s; }
+/* Add more nth-child rules for variety */
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50vh) scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.8);
+    opacity: 0;
+  }
+}
